@@ -45,12 +45,8 @@ router.post('/register', validateBody(registerSchema), async (req: Request, res:
 router.post('/login', validateBody(loginSchema), async (req: Request, res: Response) => {
   const { email, password } = req.body;
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) {
-    res.status(401).json({ error: 'Invalid credentials' });
-    return;
-  }
-  const valid = await bcrypt.compare(password, user.passwordHash);
-  if (!valid) {
+  const valid = user ? await bcrypt.compare(password, user.passwordHash) : false;
+  if (!user || !valid) {
     res.status(401).json({ error: 'Invalid credentials' });
     return;
   }

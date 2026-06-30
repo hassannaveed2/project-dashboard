@@ -3,6 +3,9 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import authRouter from './routes/auth';
 import projectsRouter from './routes/projects';
+import columnsRouter from './routes/columns';
+import { columnTasksRouter, tasksRouter } from './routes/tasks';
+import commentsRouter from './routes/comments';
 
 const app = express();
 
@@ -15,6 +18,10 @@ app.use(cookieParser());
 
 app.use('/api/auth', authRouter);
 app.use('/api/projects', projectsRouter);
+app.use('/api/projects/:projectId/columns', columnsRouter);
+app.use('/api/columns/:columnId/tasks', columnTasksRouter);
+app.use('/api/tasks/:taskId/comments', commentsRouter);
+app.use('/api/tasks', tasksRouter);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });

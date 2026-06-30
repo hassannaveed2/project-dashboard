@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+}
+
+enum Priority {
+  P1
+  P2
+  P3
+}
+
+enum TaskStatus {
+  NOT_STARTED
+  STARTED
+  ONGOING
+  IN_PROGRESS
+  COMPLETE
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(MEMBER)
+  avatar       String?
+  createdAt    DateTime  @default(now())
+
+  ownedProjects Project[] @relation("ProjectOwner")
+  projects      Project[] @relation("ProjectMembers")
+  assignedTasks Task[]
+  comments      Comment[]
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  owner     User     @relation("ProjectOwner", fields: [ownerId], references: [id])
+  ownerId   String
+  members   User[]   @relation("ProjectMembers")
+  columns   Column[]
+}
+
+model Column {
+  id        String @id @default(cuid())
+  title     String
+  order     Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId String
+  tasks     Task[]
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  status      TaskStatus @default(NOT_STARTED)
+  priority    Priority   @default(P2)
+  order       Int        @default(0)
+  dueDate     DateTime?
+  startDate   DateTime?
+  commentCount Int       @default(0)
+  likeCount   Int        @default(0)
+  coverImage  String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  column     Column  @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  columnId   String
+  assignee   User?   @relation(fields: [assigneeId], references: [id])
+  assigneeId String?
+  comments   Comment[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  body      String
+  createdAt DateTime @default(now())
+
+  author   User   @relation(fields: [authorId], references: [id])
+  authorId String
+  task     Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  taskId   String
+}

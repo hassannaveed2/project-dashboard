@@ -34,6 +34,7 @@ export interface Task {
   description: string | null;
   status: TaskStatus;
   priority: Priority;
+  order: number;
   columnId: string;
   assigneeId: string | null;
   assignee: User | null;

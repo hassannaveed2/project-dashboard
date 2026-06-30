@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import App from './App';
 import AppShell from '@/components/layout/AppShell';
+import AdminLayout from '@/components/layout/AdminLayout';
 import LoginPage from '@/pages/auth/LoginPage';
 import RegisterPage from '@/pages/auth/RegisterPage';
 import DashboardPage from '@/pages/DashboardPage';
@@ -59,10 +60,17 @@ export const router = createBrowserRouter([
               },
             ],
           },
-          { path: 'admin/analytics', element: <AdminAnalyticsPage /> },
-          { path: 'admin/users', element: <AdminUsersPage /> },
-          { path: 'admin/projects', element: <AdminProjectsPage /> },
-          { path: 'admin/settings', element: <AdminSettingsPage /> },
+          {
+            path: 'admin',
+            element: <AdminLayout />,
+            children: [
+              { index: true, element: <Navigate to="analytics" replace /> },
+              { path: 'analytics', element: <AdminAnalyticsPage /> },
+              { path: 'users',     element: <AdminUsersPage /> },
+              { path: 'projects',  element: <AdminProjectsPage /> },
+              { path: 'settings',  element: <AdminSettingsPage /> },
+            ],
+          },
         ],
       },
     ],

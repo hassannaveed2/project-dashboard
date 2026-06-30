@@ -6,6 +6,7 @@ import projectsRouter from './routes/projects';
 import columnsRouter from './routes/columns';
 import { columnTasksRouter, tasksRouter } from './routes/tasks';
 import commentsRouter from './routes/comments';
+import adminRouter from './routes/admin';
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use('/api/projects/:projectId/columns', columnsRouter);
 app.use('/api/columns/:columnId/tasks', columnTasksRouter);
 app.use('/api/tasks/:taskId/comments', commentsRouter);
 app.use('/api/tasks', tasksRouter);
+app.use('/api/admin', adminRouter);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });

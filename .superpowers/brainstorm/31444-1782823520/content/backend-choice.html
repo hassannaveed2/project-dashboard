@@ -1,0 +1,26 @@
+<h2>Backend Stack</h2>
+<p class="subtitle">Which backend would you like for the API and database layer?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Node.js + Express + PostgreSQL <span style="font-size:.75rem;background:#6366f1;color:#fff;padding:2px 8px;border-radius:99px;margin-left:.5rem;">Recommended</span></h3>
+      <p>REST API with Prisma ORM, JWT auth. Most common full-stack JS pairing — same language front and back, huge ecosystem, easy to deploy.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Next.js 15 Full-Stack (API Routes + PostgreSQL)</h3>
+      <p>Single repo, server actions and API routes live inside the Next.js app. Eliminates a separate backend service. Ideal if you want one deployable unit.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Python + FastAPI + PostgreSQL</h3>
+      <p>High-performance async Python API. Great if you have Python experience or plan to add ML/analytics later. React frontend stays separate.</p>
+    </div>
+  </div>
+</div>

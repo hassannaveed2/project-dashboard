@@ -23,7 +23,13 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
     req.userId = payload.userId;
     req.userRole = payload.role;
     next();
-  } catch {
-    res.status(401).json({ error: 'Unauthorized' });
+  } catch (err) {
+    const jwtErrors = ['JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError'];
+    if (err instanceof Error && jwtErrors.includes(err.name)) {
+      res.status(401).json({ error: 'Unauthorized' });
+    } else {
+      console.error('Unexpected auth error:', err);
+      res.status(500).json({ error: 'Internal server error' });
+    }
   }
 }

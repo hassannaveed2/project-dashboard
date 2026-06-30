@@ -1,0 +1,19 @@
+<h2>Authentication</h2>
+<p class="subtitle">Does the app need real login/logout, or is auth out of scope for now?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Full Auth — Login + Register + JWT <span style="font-size:.75rem;background:#6366f1;color:#fff;padding:2px 8px;border-radius:99px;margin-left:.5rem;">Recommended</span></h3>
+      <p>Login page, register page, protected routes, JWT stored in httpOnly cookie. Role-based access: Admin sees admin panel, Members see only their boards. Proper logout.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Skip Auth — Always Logged In</h3>
+      <p>No login screen. All routes open, seeded with demo data. Faster to build — auth can be added later. Good for a portfolio demo.</p>
+    </div>
+  </div>
+</div>

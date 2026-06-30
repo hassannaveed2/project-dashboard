@@ -1,0 +1,107 @@
+<h2>Full Design — Kanban Dashboard</h2>
+<p class="subtitle">Here's what we're building. Review each section and confirm before we write the spec.</p>
+
+<div class="section">
+  <span class="label">Stack</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.75rem;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;">
+      <div style="font-weight:600;margin-bottom:.4rem;">Frontend <code>apps/web</code></div>
+      <ul style="margin:0;padding-left:1.2rem;color:var(--text-secondary);font-size:.9rem;line-height:1.8;">
+        <li>React 19 + Vite + TypeScript</li>
+        <li>TailwindCSS v4 + shadcn/ui</li>
+        <li>React Router v7 (file-based routing)</li>
+        <li>TanStack Query (server state)</li>
+        <li>Zustand (local UI state)</li>
+        <li>dnd-kit (drag and drop)</li>
+        <li>Recharts (admin analytics)</li>
+      </ul>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;">
+      <div style="font-weight:600;margin-bottom:.4rem;">Backend <code>apps/api</code></div>
+      <ul style="margin:0;padding-left:1.2rem;color:var(--text-secondary);font-size:.9rem;line-height:1.8;">
+        <li>Node.js + Express + TypeScript</li>
+        <li>Prisma ORM + PostgreSQL</li>
+        <li>JWT (httpOnly cookie)</li>
+        <li>Zod (request validation)</li>
+        <li>bcrypt (password hashing)</li>
+      </ul>
+    </div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-top:1rem;">
+    <div style="font-weight:600;margin-bottom:.4rem;">Shared <code>packages/types</code></div>
+    <p style="margin:0;color:var(--text-secondary);font-size:.9rem;">TypeScript interfaces for User, Project, Task, Column — imported by both apps.</p>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Pages &amp; Routes</span>
+  <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/login</code> &amp; <code>/register</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">Auth pages — JWT on success</span>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/dashboard</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">Project list overview</span>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/projects/:id/board</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">Kanban board — drag &amp; drop columns</span>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/projects/:id/list</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">List view of tasks</span>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/projects/:id/calendar</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">Monthly calendar view</span>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/projects/:id/progress</code></div>
+      <span style="font-size:.8rem;color:var(--text-secondary);">Progress bars &amp; completion stats</span>
+    </div>
+    <div style="background:#ede9fe;border:1px solid #c4b5fd;border-radius:8px;padding:.75rem 1rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><code>/admin/*</code></div>
+      <span style="font-size:.8rem;color:#6d28d9;">Admin only — Users, Analytics, Projects, Settings</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">Data Model (simplified)</span>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-top:.75rem;font-size:.85rem;font-family:monospace;line-height:1.9;color:var(--text-secondary);">
+    User → has many Projects (as member)<br>
+    Project → has many Columns<br>
+    Column → has many Tasks<br>
+    Task → belongs to Column, has assignee (User), priority, due date, comments
+  </div>
+</div>
+
+<div class="section">
+  <span class="label">UI Layout</span>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-top:.75rem;">
+    <div style="display:flex;gap:.75rem;height:120px;">
+      <div style="width:52px;background:#6366f1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+        <div style="width:20px;height:3px;background:#fff;border-radius:2px;opacity:.8;"></div>
+        <div style="width:20px;height:3px;background:#fff;border-radius:2px;opacity:.5;"></div>
+        <div style="width:20px;height:3px;background:#fff;border-radius:2px;opacity:.5;"></div>
+        <div style="width:20px;height:3px;background:#fff;border-radius:2px;opacity:.5;"></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:.5rem;">
+        <div style="height:32px;background:#f1f5f9;border-radius:6px;border:1px solid #e2e8f0;display:flex;align-items:center;padding:0 .75rem;gap:.5rem;">
+          <div style="width:60px;height:8px;background:#6366f1;border-radius:4px;opacity:.6;"></div>
+          <div style="width:50px;height:8px;background:#94a3b8;border-radius:4px;"></div>
+          <div style="width:60px;height:8px;background:#94a3b8;border-radius:4px;"></div>
+        </div>
+        <div style="flex:1;display:flex;gap:.5rem;">
+          <div style="flex:1;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;"></div>
+          <div style="flex:1;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;"></div>
+          <div style="flex:1;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;"></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.8rem;color:var(--text-secondary);margin:.5rem 0 0;">Icon sidebar (indigo) → Tab bar (Board/List/Calendar/Progress) → Kanban columns</p>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:1.5rem;">Does this all look right? Reply in terminal to confirm or request changes.</p>

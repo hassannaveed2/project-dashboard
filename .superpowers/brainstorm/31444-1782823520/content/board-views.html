@@ -1,0 +1,38 @@
+<h2>Board Views</h2>
+<p class="subtitle">Which views do you want to build? Select all that apply.</p>
+
+<div class="options" data-multiselect>
+
+  <div class="option" data-choice="board" onclick="toggleSelect(this)">
+    <div class="letter">📋</div>
+    <div class="content">
+      <h3>Board (Kanban) <span style="font-size:.75rem;background:#6366f1;color:#fff;padding:2px 8px;border-radius:99px;margin-left:.5rem;">Core</span></h3>
+      <p>Multi-column drag-and-drop kanban. Cards with title, status badge, priority, assignee avatar, date range, comment/like counts. Exactly like Image 1.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="list" onclick="toggleSelect(this)">
+    <div class="letter">📝</div>
+    <div class="content">
+      <h3>List View</h3>
+      <p>Compact table/list layout of all tasks in one column. Same filters and sorting, just a denser view.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="calendar" onclick="toggleSelect(this)">
+    <div class="letter">📅</div>
+    <div class="content">
+      <h3>Calendar View</h3>
+      <p>Monthly calendar with tasks placed on their due dates. Click a day to see or create tasks.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="progress" onclick="toggleSelect(this)">
+    <div class="letter">📈</div>
+    <div class="content">
+      <h3>Progress View</h3>
+      <p>Per-project progress bars and completion stats. Like the "Progress" tab in Image 1.</p>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,45 @@
+<h2>Project Architecture</h2>
+<p class="subtitle">How should the frontend and backend be organized? This affects how you run, deploy, and scale the app.</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Monorepo — Turborepo <span style="font-size:.75rem;background:#6366f1;color:#fff;padding:2px 8px;border-radius:99px;margin-left:.5rem;">Recommended</span></h3>
+      <p>Single repo, two apps: <code>apps/web</code> (React/Vite) and <code>apps/api</code> (Express). A shared <code>packages/types</code> package shares TypeScript interfaces between them — zero type drift between API and UI. One <code>turbo dev</code> starts everything. Industry-standard for modern full-stack JS.</p>
+      <div style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+        <span style="background:#ede9fe;color:#6d28d9;padding:2px 8px;border-radius:99px;font-size:.8rem;">Shared types</span>
+        <span style="background:#ede9fe;color:#6d28d9;padding:2px 8px;border-radius:99px;font-size:.8rem;">One command to start</span>
+        <span style="background:#ede9fe;color:#6d28d9;padding:2px 8px;border-radius:99px;font-size:.8rem;">Parallel builds</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Single Repo — /client + /server folders</h3>
+      <p>One repo, two folders at the root. Simpler than Turborepo — no build pipeline config, just npm workspaces. Good for smaller teams or solo projects. Shared types still possible via a local import.</p>
+      <div style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+        <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:.8rem;">Simpler setup</span>
+        <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:.8rem;">Less config</span>
+        <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:.8rem;">Less scalable</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Two Separate Repos</h3>
+      <p>Frontend and backend live in completely separate repositories. Maximum isolation — each deploys independently. But no shared types, two separate <code>git clone</code>s, more coordination overhead.</p>
+      <div style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+        <span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-size:.8rem;">Independent deploy</span>
+        <span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-size:.8rem;">No type sharing</span>
+        <span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:99px;font-size:.8rem;">Two repos to manage</span>
+      </div>
+    </div>
+  </div>
+
+</div>
